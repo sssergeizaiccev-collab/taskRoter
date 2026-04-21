@@ -1,4 +1,4 @@
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Navigate } from "react-router-dom";
 import { useTodos } from "../hooks/useTodos";
 import { useState, useEffect } from "react";
 import styles from "../App.module.css";
@@ -9,9 +9,9 @@ function TaskPage() {
 
   const { todos, updateTodo, deleteTodo } = useTodos();
 
-  const todo = todos.find((todo) => todo.id == id);
-
   const [value, setValue] = useState("");
+
+  const todo = todos.find((todo) => todo.id == id);
 
   useEffect(() => {
     if (todo) {
@@ -19,7 +19,13 @@ function TaskPage() {
     }
   }, [todo]);
 
-  if (!todo) return <div>Загрузка...</div>;
+  if (!todos.length) {
+    return <div>Загрузка...</div>;
+  }
+
+  if (!todo) {
+    return <Navigate to="/404" replace />;
+  }
 
   return (
     <div className={styles.app}>
@@ -27,7 +33,7 @@ function TaskPage() {
 
       <h2>Задача</h2>
 
-      <textarea
+      <input
         className={styles.input}
         value={value}
         onChange={(e) => setValue(e.target.value)}

@@ -10,9 +10,9 @@ function Home() {
   const [search, setSearch] = useState("");
   const [sorted, setSorted] = useState(false);
 
-  const debouncedSearch  = useDebounce(search);
+  const debouncedSearch = useDebounce(search);
 
-  const {todos, addTodo} = useTodos(debouncedSearch)
+  const { todos, addTodo } = useTodos(debouncedSearch);
 
   const displayed = sorted
     ? [...todos].sort((a, b) => a.title.localeCompare(b.title))
@@ -27,6 +27,7 @@ function Home() {
           className={styles.input}
           value={input}
           onChange={(e) => setInput(e.target.value)}
+          placeholder="Введите задачу"
         />
         <button
           className={`${styles.button} ${styles.addButton}`}
@@ -58,7 +59,7 @@ function Home() {
       </div>
 
       {displayed.map((todo) => (
-        <TodoItem key={todo.id} todo={todo}/>
+        <TodoItem key={todo.id} todo={todo} />
       ))}
     </div>
   );
