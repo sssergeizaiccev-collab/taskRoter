@@ -11,14 +11,6 @@
     {
       "id": "3",
       "title": "Прочитать 20 страниц книги"
-    },
-    {
-      "title": "123",
-      "id": "26ukKSj"
-    },
-    {
-      "title": "12",
-      "id": "de3EP0I"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
